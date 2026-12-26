@@ -1,0 +1,37 @@
+name: Update cask
+
+# Runs when a draft release is published. The tag names the cask and the version, such as hauntling-0.2.0.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    if: ${{ !github.event.release.prerelease }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          CASK=${TAG%%-[0-9]*}
+          export VERSION=${TAG#"$CASK"-}
+          DIGEST=$(gh release view "$TAG" --json assets --jq '.assets[] | select(.name | endswith(".zip")) | .digest')
+          export SHA256=${DIGEST#sha256:}
+          if ! printf '%s' "$SHA256" | grep -Eqx '[0-9a-f]{64}'; then
+            echo "Expected one zip with a SHA-256 checksum in $TAG." >&2
+            exit 1
+          fi
+          perl -pi -e 's/^  version ".*"/  version "$ENV{VERSION}"/; s/^  sha256 ".*"/  sha256 "$ENV{SHA256}"/' \
+            "Casks/$CASK.rb"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "$CASK $VERSION"
+          git push
