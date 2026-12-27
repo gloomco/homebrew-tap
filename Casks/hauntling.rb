@@ -1,6 +1,6 @@
 cask "hauntling" do
-  version "0.2.0"
-  sha256 "fd7a229183e632983074322ab6cc5711e9cdd095769d60eb57e53935828e417b"
+  version "0.2.1"
+  sha256 "e5e0bd4dfb37bcb7bfcc2d3ca903685a814b6c23382c78f46b1d5378e56ec73d"
 
   url "https://github.com/gloomco/homebrew-tap/releases/download/hauntling-#{version}/Hauntling-#{version}.zip"
   name "Hauntling"
