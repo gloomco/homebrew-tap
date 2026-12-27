@@ -1,6 +1,6 @@
 cask "dimwatch" do
   version "0.1.0"
-  sha256 "0000000000000000000000000000000000000000000000000000000000000000"
+  sha256 "05adf85abb59533c955d9420fbc8d0393bda9ce6b81c376230c002eb80810178"
 
   url "https://github.com/gloomco/homebrew-tap/releases/download/dimwatch-#{version}/Dimwatch-#{version}.zip"
   name "Dimwatch"
